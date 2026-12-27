@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>การตกผลึกของน้ำตาล — Chemistry Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lab-theme.css">
+  <link rel="stylesheet" href="crystal.css">
+  <link rel="stylesheet" href="bench-unified.css">
+  <link rel="stylesheet" href="equipment-menu.css">
+  <link rel="stylesheet" href="lab-motion.css">
+</head>
+<body class="crystal-page" data-lab="crystal">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 40" fill="none"><path d="M12 3h12M15 3v13L5 33q-2 4 3 4h20q5 0 3-4L21 16V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 28q8-4 18 0l4 7H5z" fill="currentColor" opacity=".5"/></svg></span>
+      <span>Chemistry Lab<span class="brand-sub">ห้องทดลองเคมี</span></span>
+    </a>
+    <a class="back-home" href="index.html#experiments"><span aria-hidden="true">←</span> คลังการทดลอง</a>
+  </header>
+  <main class="crystal-workspace">
+    <div class="crystal-heading">
+      <div><p class="eyebrow">การทดลองที่ 05 · การทดลองขั้นสูง</p><h1>การตกผลึกของน้ำตาล</h1>
+        <p class="intro">ศึกษาว่าอุณหภูมิ ความเข้มข้น และการทำให้เย็นส่งผลต่อปริมาณและขนาดผลึกอย่างไร</p></div>
+      <button class="reset-button" id="resetExperiment"><span aria-hidden="true">↺</span> เริ่มใหม่</button>
+    </div>
+    <div class="crystal-grid">
+      <div class="crystal-main">
+        <section class="lab-panel crystal-stage" id="labScene" aria-label="โต๊ะทดลอง 3D">
+          <div class="scene-topline"><span>โต๊ะทดลอง 3D</span><label class="label-check"><input type="checkbox" id="showLabels"> แสดงชื่ออุปกรณ์</label></div>
+          <div class="lab-scene" id="crystalScene">
+            <canvas id="labCanvas" aria-label="โต๊ะทดลองสามมิติ"></canvas>
+            <div class="scene-labels">
+              <button class="object scene-label" data-object="scale">เครื่องชั่ง</button>
+              <button class="object scene-label" data-object="cylinder">กระบอกตวง</button>
+              <button class="object scene-label" data-object="hotplate">เตาให้ความร้อน</button>
+              <button class="object scene-label" data-object="thermometer">เทอร์มอมิเตอร์</button>
+              <button class="object scene-label" data-object="stirrer">เครื่องกวน</button>
+              <button class="object scene-label" data-object="filter">ชุดกรอง</button>
+              <button class="object scene-label" data-object="bath">อ่างทำความเย็น</button>
+              <button class="object scene-label" data-object="tray">จานตกผลึก</button>
+              <button class="object scene-label" data-object="seed">ผลึกตั้งต้น</button>
+            </div>
+            <div id="webglNotice" hidden>เบราว์เซอร์ไม่รองรับการแสดงฉาก 3D</div>
+          </div>
+          <div class="scene-tools">
+            <button class="orbit-toggle" id="orbitToggle" aria-pressed="false">หมุนฉาก 3D</button>
+            <div class="view-controls" aria-label="ควบคุมมุมมอง"><button id="zoomIn" aria-label="ซูมเข้า">+</button><button id="zoomOut" aria-label="ซูมออก">−</button><button id="viewReset" aria-label="คืนมุมมอง">↺</button></div>
+            <p class="touch-instructions" id="touchInstructions">เปิดโหมดหมุนเพื่อปรับมุมและซูมด้วยสองนิ้ว</p>
+            <span class="desktop-instruction">ลากเพื่อหมุน · ใช้ล้อเมาส์เพื่อซูม · เลือกอุปกรณ์เพื่อดูรายละเอียด</span>
+          </div>
+        </section>
+        <section class="equipment-section">
+          <div class="section-heading"><h2>อุปกรณ์บนโต๊ะ</h2><span>เลือกเพื่อดูหน้าที่</span></div>
+          <div class="equipment-list" id="equipmentList"></div>
+          <div class="equipment-detail"><strong id="equipmentTitle">เลือกอุปกรณ์</strong><p id="equipmentDescription">แตะชื่ออุปกรณ์หรือคลิกในฉากเพื่อดูบทบาทในแต่ละขั้นตอน</p></div>
+        </section>
+      </div>
+      <aside class="control-panel">
+        <div class="section-heading"><h2>ตั้งค่าการทดลอง</h2><span id="settingsState">แก้ไขได้</span></div>
+        <form id="settingsForm">
+          <label class="range-field"><span>มวลน้ำ <output id="waterOut"></output></span><input id="water" type="range" min="60" max="140" step="5" value="100"></label>
+          <label class="range-field"><span>มวลน้ำตาล <output id="sugarOut"></output></span><input id="sugar" type="range" min="100" max="500" step="5" value="300"></label>
+          <label class="range-field"><span>อุณหภูมิให้ความร้อน <output id="hotOut"></output></span><input id="hot" type="range" min="45" max="85" step="1" value="70"></label>
+          <label class="range-field"><span>อุณหภูมิปลายทาง <output id="targetOut"></output></span><input id="target" type="range" min="15" max="40" step="1" value="22"></label>
+          <label class="select-field">อัตราทำให้เย็น<select id="rate"><option value="slow">ช้า</option><option value="medium">ปานกลาง</option><option value="fast">เร็ว</option></select></label>
+          <label class="select-field">การกวน<select id="stir"><option value="yes">กวนเบา ๆ</option><option value="no">ไม่กวน</option></select></label>
+          <label class="check-field"><input id="seed" type="checkbox" checked> เติมผลึกตั้งต้น</label>
+          <label class="select-field">เวลาบ่มผลึก<select id="grow"><option value="30">30 นาที</option><option value="90" selected>90 นาที</option><option value="180">180 นาที</option><option value="360">360 นาที</option></select></label>
+        </form>
+        <details class="field-help"><summary>ตัวแปรแต่ละตัวมีผลอย่างไร</summary><p>น้ำตาลละลายได้มากขึ้นเมื่ออุณหภูมิสูงขึ้น การเย็นเร็วและการกวนอาจเพิ่มจำนวนจุดเริ่มผลึก ส่วนผลึกตั้งต้นช่วยลดเวลารอก่อนเติบโต แบบจำลองนี้ใช้ความสัมพันธ์โดยประมาณ</p></details>
+        <div class="run-controls">
+          <div class="section-heading"><h2>ดำเนินการทดลอง</h2></div>
+          <div class="phase-track" id="phaseTrack" aria-label="ขั้นตอนการทดลอง"></div>
+          <p id="phaseDescription" class="phase-description"></p>
+          <div class="progress-track"><div id="progressFill"></div></div>
+          <div class="progress-caption"><span id="phaseTime">0 นาที</span><span id="phasePercent">0%</span></div>
+          <button class="run-primary" id="runButton">เริ่มให้ความร้อน</button>
+          <div class="run-secondary"><button id="skipButton" disabled>ข้ามเวลารอ</button><label>ความเร็ว <select id="speed"><option value="1">1×</option><option value="60">60×</option><option value="300">300×</option><option value="600" selected>600×</option><option value="1800">1800×</option></select></label></div>
+        </div>
+      </aside>
+    </div>
+    <section class="analysis-section">
+      <div class="section-heading"><h2>ผลและการวิเคราะห์</h2><button id="exportButton" class="plain-button" disabled>บันทึกผล CSV</button></div>
+      <div class="metrics">
+        <div><span>อุณหภูมิ</span><strong id="metricTemp">25 °C</strong></div>
+        <div><span>น้ำตาลที่ละลาย</span><strong id="metricDissolved">—</strong></div>
+        <div><span>ผลึกที่เกิด</span><strong id="metricMass">0 g</strong></div>
+        <div><span>ลักษณะผลึก</span><strong id="metricKind">รอทดลอง</strong></div>
+      </div>
+      <div class="analysis-grid">
+        <figure class="chart-panel"><figcaption>เส้นการละลายของน้ำตาล <small>กรัมต่อน้ำ 100 กรัม</small></figcaption>
+          <svg id="solubilityChart" viewBox="0 0 540 250" role="img" aria-label="กราฟการละลายของน้ำตาลเทียบกับอุณหภูมิ"></svg>
+          <p class="chart-key"><i></i> เส้นอิ่มตัว <b></b> สารละลายปัจจุบัน</p>
+        </figure>
+        <div class="observation-panel"><h3>บันทึกการสังเกต</h3><p id="outcome">เริ่มทดลองเพื่อดูผลตามเงื่อนไขที่เลือก</p><ol id="eventLog"><li>เตรียมอุปกรณ์และกำหนดตัวแปร</li></ol></div>
+      </div>
+      <p class="model-note">แบบจำลองใช้สารละลายซูโครสกับน้ำ โดยประมาณการละลายและการเติบโตเพื่อการเรียนรู้ สมมติว่าไม่มีการระเหยของน้ำ ข้อมูลเส้นการละลายอ้างอิงแนวโน้มจาก <a href="https://www.acs.org/content/dam/acsorg/msc/downloads/chapter-5/lesson-6/ch5-l6-activity-sheet.pdf" target="_blank" rel="noopener">American Chemical Society</a></p>
+    </section>
+  </main>
+  <script src="crystal-model.js"></script>
+  <script src="lab3d.js"></script>
+  <script src="lab-guide.js"></script>
+  <script src="equipment-menu.js"></script>
+  <script src="crystal.js"></script>
+  <script src="lab-motion.js"></script>
+</body>
+</html>

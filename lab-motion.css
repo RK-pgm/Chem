@@ -1,0 +1,72 @@
+/* Motion shared by the catalog and the instrument benches. */
+:root{--motion-ease:cubic-bezier(.2,.75,.22,1);--motion-spring:cubic-bezier(.18,.9,.25,1.16)}
+@keyframes page-arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes menu-arrive{from{opacity:0;transform:translateY(-10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes gold-sweep{0%{opacity:0;transform:translateX(-110%)}18%{opacity:.7}100%{opacity:0;transform:translateX(110%)}}
+@keyframes press-wave{from{opacity:.35;transform:translate(-50%,-50%) scale(.15)}to{opacity:0;transform:translate(-50%,-50%) scale(1.8)}}
+@keyframes bench-pulse{0%{opacity:.8;transform:scale(.88)}100%{opacity:0;transform:scale(1.08)}}
+@keyframes meter-shine{from{background-position:180% 0}to{background-position:-80% 0}}
+@keyframes option-arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes result-arrive{0%{opacity:.35;transform:translateY(10px)}70%{transform:translateY(-2px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes hero-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes focus-glow{0%,100%{box-shadow:0 0 0 2px #c59c5833,0 4px 10px #193b342b}50%{box-shadow:0 0 0 4px #c59c5855,0 6px 15px #193b3433}}
+.hero-figure img{animation:hero-float 6s ease-in-out infinite}
+.scene-label.object.selected,.object-focus-tag{animation:focus-glow 2.4s ease-in-out infinite}
+.workspace,.crystal-workspace,.home-main,body:has(#opticsCanvas) main{animation:page-arrive .5s var(--motion-ease) both}
+.equipment-menu{animation:menu-arrive .32s var(--motion-spring) both;transform-origin:top center}
+.equipment-menu-actions button{animation:option-arrive .3s var(--motion-ease) both}
+.equipment-menu-actions button:nth-child(2){animation-delay:.05s}
+.equipment-menu-actions button:nth-child(3){animation-delay:.1s}
+.equipment-menu-actions button:nth-child(4){animation-delay:.15s}
+.analysis-complete .metrics div{animation:result-arrive .5s var(--motion-ease) both}
+.analysis-complete .metrics div:nth-child(2){animation-delay:.07s}
+.analysis-complete .metrics div:nth-child(3){animation-delay:.14s}
+.analysis-complete .metrics div:nth-child(4){animation-delay:.21s}
+.equipment-menu-actions button,.setup-card button,.run-primary,.primary,.quiet,.tool-list button,
+.equipment-list button,.view-controls button,.zoom button,.experiment-card,.text-link,.action-option{
+  transition:transform .2s var(--motion-ease),background-color .2s ease,border-color .2s ease,box-shadow .25s ease,color .2s ease
+}
+@media(hover:hover){
+  .equipment-menu-actions button:hover,.setup-card button:hover,.run-primary:hover,.primary:hover{
+    transform:translateY(-2px);box-shadow:0 5px 12px #28665a38
+  }
+  .tool-list button:hover,.equipment-list button:hover,.view-controls button:hover,.zoom button:hover{transform:translateY(-2px);box-shadow:0 3px 8px #203c391c}
+  .experiment-card:hover{transform:translateY(-5px);box-shadow:0 12px 25px #203c3924}
+}
+.equipment-menu-actions button:active,.setup-card button:active,.run-primary:active,.primary:active,
+.tool-list button:active,.equipment-list button:active,.view-controls button:active,.zoom button:active{transform:scale(.96)}
+.motion-ripple{position:absolute;width:44px;height:44px;pointer-events:none;border-radius:50%;
+  background:radial-gradient(circle,#e5c78388 0%,#e5c78344 35%,transparent 72%);z-index:5;animation:press-wave .55s ease-out both}
+.motion-bench-flash{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.motion-bench-flash::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 32%,#ffe5a84a 49%,transparent 66%);animation:gold-sweep .85s var(--motion-ease) both}
+.motion-bench-flash::after{content:"";position:absolute;inset:5px;border:1px solid #c7a35f99;animation:bench-pulse .7s var(--motion-ease) both}
+.progress-track,.progress{overflow:hidden}
+#progressFill,.progress-track>div,.progress i{
+  background-image:linear-gradient(100deg,#28665a 25%,#79a58a 45%,#28665a 65%);
+  background-size:220% 100%;transition:width .12s linear
+}
+.motion-running #progressFill,.motion-running .progress-track>div,.motion-running .progress i{animation:meter-shine 1.6s linear infinite}
+.scene-label.object,.mobile-object{transition:background-color .2s ease,border-color .2s ease,box-shadow .25s ease}
+.scene-label.object.selected{box-shadow:0 0 0 3px #c59c583d,0 4px 12px #193b3433}
+.lab-guide{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;background:#edf0df;
+  border-bottom:1px solid #c4cbb5;color:#284b3d;line-height:1.45}
+.guide-badge{flex:none;background:#315d4d;color:#fff8df;padding:4px 7px;font-size:11px;font-weight:650}
+.lab-guide strong{display:block;font-size:15px}.lab-guide p{font-size:13px;color:#526957;margin:3px 0 0}
+.guide-waiting .guide-badge{background:#846531}
+.workspace .lab-panel .scene-tools{display:flex;align-items:center;gap:8px;padding:6px 10px;border-top:1px solid #c9cec0;flex-wrap:wrap}
+.workspace .lab-panel .view-controls{position:static}
+.scene-label.object.guide-target,.mobile-object.guide-target,.equipment-list button.guide-target,.tool-list button.guide-target{
+  border-color:#a67b38!important;background:#fff1cc!important;color:#554119!important;
+  box-shadow:0 0 0 2px #cfab6370!important
+}
+.crystal-stage .scene-label.guide-target{visibility:visible;pointer-events:auto}
+@media(prefers-reduced-motion:no-preference){
+  .guide-target{animation:guide-beacon 2s ease-in-out infinite}
+  @keyframes guide-beacon{50%{box-shadow:0 0 0 5px #cfab6340}}
+}
+@media(prefers-reduced-motion:reduce){
+  .workspace,.crystal-workspace,.home-main,body:has(#opticsCanvas) main,.equipment-menu,
+  .equipment-menu-actions button,.analysis-complete .metrics div,.hero-figure img,.scene-label.object.selected,.object-focus-tag,.motion-ripple,.motion-bench-flash,.motion-running #progressFill,.motion-running .progress-track>div,.motion-running .progress i{animation:none!important}
+  .motion-ripple,.motion-bench-flash{display:none!important}
+  *{scroll-behavior:auto!important}
+}

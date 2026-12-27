@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>ห้องทดลองเคมีเสมือน</title>
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="lab-motion.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 36 40" fill="none" aria-hidden="true">
+          <path d="M12 3h12M15 3v13L5 33q-2 4 3 4h20q5 0 3-4L21 16V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9 28q8-4 18 0l4 7H5z" fill="currentColor" opacity=".5"/>
+        </svg>
+        <span>Chemistry Lab<small>ห้องทดลองเคมี</small></span>
+      </a>
+      <nav aria-label="เมนูหลัก">
+        <a class="current" href="index.html" aria-current="page">หน้าหลัก</a>
+        <a href="#experiments">คลังการทดลอง</a>
+      </nav>
+    </div>
+  </header>
+  <main class="home-main">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker">เคมีพื้นฐาน</p>
+        <h1>ห้องทดลองเคมีเสมือน</h1>
+        <p class="hero-description">เลือกการทดลองที่สนใจ แล้วสำรวจอุปกรณ์และสังเกตผลได้ด้วยตัวเอง</p>
+        <a class="text-link" href="#experiments">ดูการทดลอง <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-figure">
+        <img src="hero-lab.svg" alt="ภาพวาดบีกเกอร์ หลอดทดลอง และกระดาษทดสอบ">
+        <figcaption>ภาพประกอบอุปกรณ์ทดลอง</figcaption>
+      </figure>
+    </section>
+    <section class="catalog" id="experiments" aria-labelledby="catalogTitle">
+      <div class="catalog-heading">
+        <h2 id="catalogTitle">เลือกการทดลอง</h2>
+        <p>6 การทดลอง</p>
+      </div>
+      <div class="experiment-grid">
+        <a class="experiment-card featured" href="spectroscopy.html">
+          <div class="card-art"><img src="art-spectroscopy.svg" alt="เครื่องวัดการดูดกลืนแสง คิวเวต และสารมาตรฐาน"></div>
+          <div class="card-content"><span class="card-number">01</span><div><p class="category">การวิเคราะห์เชิงเครื่องมือ · 3D</p><h3>สเปกโทรโฟโตเมทรี</h3><p class="summary">เตรียมสารมาตรฐาน วัดการดูดกลืนแสง และวิเคราะห์ความเข้มข้น</p></div><span class="card-arrow" aria-hidden="true">↗</span></div>
+        </a>
+        <a class="experiment-card featured" href="crystal.html">
+          <div class="card-art"><img src="art-crystal.svg" alt="ชุดอุปกรณ์ให้ความร้อน กรอง และตกผลึกน้ำตาล"></div>
+          <div class="card-content">
+            <span class="card-number">02</span>
+            <div><p class="category">การทดลองขั้นสูง · 3D</p><h3>การตกผลึกของน้ำตาล</h3><p class="summary">ปรับอุณหภูมิและความเข้มข้น ติดตามการเติบโตของผลึกตามเวลา</p></div>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+        <a class="experiment-card" href="lab.html?experiment=litmus">
+          <div class="card-art"><img src="art-litmus.svg" alt="บีกเกอร์ หลอดหยด และกระดาษลิตมัสสีแดงกับสีน้ำเงิน"></div>
+          <div class="card-content">
+            <span class="card-number">03</span>
+            <div><p class="category">กรดและเบส</p><h3>ทดสอบสารด้วยกระดาษลิตมัส</h3><p class="summary">สังเกตการเปลี่ยนสีของลิตมัสเพื่อจำแนกกรดและเบส</p></div>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+        <a class="experiment-card" href="lab.html?experiment=indicator">
+          <div class="card-art"><img src="art-indicator.svg" alt="กระดาษอินดิเคเตอร์สากลพร้อมแถบเทียบสี pH และหลอดหยด"></div>
+          <div class="card-content">
+            <span class="card-number">04</span>
+            <div><p class="category">ค่า pH</p><h3>วัดค่า pH ด้วยอินดิเคเตอร์สากล</h3><p class="summary">เทียบสีของกระดาษอินดิเคเตอร์เพื่ออ่านค่า pH โดยประมาณ</p></div>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+        <a class="experiment-card" href="lab.html?experiment=solubility">
+          <div class="card-art"><img src="art-solubility.svg" alt="แก้วน้ำพร้อมตัวอย่างเกลือและทราย"></div>
+          <div class="card-content">
+            <span class="card-number">05</span>
+            <div><p class="category">สารละลาย</p><h3>การละลายของสารในน้ำ</h3><p class="summary">เปรียบเทียบการละลายของเกลือและทรายเมื่อลงในน้ำ</p></div>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+        <a class="experiment-card" href="lab.html?experiment=diffusion">
+          <div class="card-art"><img src="art-diffusion.svg" alt="หยดสีที่กำลังแพร่กระจายในแก้วน้ำ"></div>
+          <div class="card-content">
+            <span class="card-number">06</span>
+            <div><p class="category">การแพร่</p><h3>การแพร่ของสีในน้ำ</h3><p class="summary">สังเกตสีที่ค่อย ๆ กระจายตัวจากหยดสีไปทั่วแก้ว</p></div>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>Chemistry Lab</span><span>ห้องทดลองเคมีเสมือน</span></footer>
+  <script src="lab-motion.js"></script>
+</body>
+</html>

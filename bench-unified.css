@@ -1,0 +1,22 @@
+/* Shared instrument-lab styling */
+:root{--ink:#203c39;--muted:#61746b;--green:#28665a;--rule:#d4d9cd;--paper:#f2f1e8;--surface:#faf9f2}
+body{background:var(--paper);color:var(--ink)}
+.topbar{background:#193532;color:#f3f1e2;border-bottom:3px solid #ad8c52}
+.topbar .brand,.topbar .brand-mark,.topbar .back-home,.topbar .help-button{color:#f3f1e2}
+.topbar .brand-mark{color:#c9a665}.topbar .brand-sub{color:#c5d2c3}
+.topbar .help-button{border-color:#729084}
+.experiment-heading h1,.crystal-heading h1{font-weight:650;letter-spacing:-.035em;color:var(--ink)}
+.eyebrow{color:#89652e}
+.lab-panel,.action-panel,.protocol-panel,.equipment-section,.control-panel,.chart-panel,.observation-panel{background:var(--surface);border-color:var(--rule)}
+.scene-topline,.crystal-stage .scene-topline{background:#e6e9dc;border-bottom:1px solid var(--rule);color:var(--ink)}
+.lab-scene,.crystal-stage .lab-scene{background:#c9cdbd}
+.scene-label.object.selected,.scene-label.object:hover{background:#193b34;border-color:#c59c58;color:#fff4d6;box-shadow:0 3px 10px #21352d45}
+.mobile-object.selected,.equipment-list button[aria-pressed=true]{background:#28665a;border-color:#ad8c52;color:#fff}
+.interaction-prompt,.result-box,.equipment-detail{border-color:var(--rule)}
+.interaction-prompt{background:#faf9f2f2;color:var(--ink)}
+.action-option:hover,.action-option:focus-visible{background:#e7ede2;color:var(--green)}
+.action-option b{color:var(--ink);font-size:14px}
+.action-option small,.action-copy{color:var(--muted);font-size:12px}
+.result-box{background:#e6eadd}
+.section-heading h2,.panel-title-row h2,.protocol-heading h2{color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:2px solid #ad8c52;outline-offset:3px}

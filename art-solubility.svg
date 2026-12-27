@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" fill="none">
+<defs><pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0v5" stroke="#63735c" stroke-width=".9" opacity=".5"/></pattern></defs>
+<path fill="#e5e9db" d="M0 0h560v260H0z"/>
+<g stroke="#86927e" opacity=".65"><path d="M62 209q124-9 238-3t199-3M88 217l95-9m-62 15 106-13m-51 17 113-17m-52 19 109-17m-32 17 105-18"/></g>
+<g fill="url(#h)"><ellipse cx="275" cy="207" rx="57" ry="8"/><ellipse cx="162" cy="192" rx="46" ry="7"/><ellipse cx="399" cy="199" rx="48" ry="7"/></g>
+<g transform="translate(275 55)" stroke="#405346" stroke-linejoin="round">
+ <path d="M-43 6v128q0 16 43 18t43-18V6" fill="#f5f5e9" fill-opacity=".85" stroke-width="1.8"/>
+ <path d="M-38 78v54q0 13 38 15t38-15V78" fill="#a9c5b4" stroke-width="1.1"/>
+ <ellipse cy="78" rx="38" ry="9" fill="#c7d9c8" stroke-width="1.1"/>
+ <ellipse cy="6" rx="43" ry="10" fill="#e7ecdf" stroke-width="1.7"/>
+ <path d="M-35 20v48m3 22v36m55-97h13m-8 14h8m-13 14h13m-8 14h8m-13 28h13m-8 14h8" stroke="#778975" stroke-width="1.1"/>
+</g>
+<g transform="translate(161 174)" stroke="#49594a" stroke-width="1.4">
+ <path d="M-42 0q8 21 42 22t42-22" fill="#9eac93"/><ellipse rx="42" ry="10" fill="#e4e7d7"/>
+ <g fill="#f6f2df" stroke="#83907d" stroke-width=".8">
+  <path d="m-29 0 5-6 7 2-2 7zM-15-3l5-8 7 4-1 7zM-2-3l7-7 7 4-2 8zM11 0l7-8 8 5-3 7zM-8 4l4-6 7 2 3 5zM23 2l6-5 6 4-5 5z"/>
+ </g>
+</g>
+<g transform="translate(400 182)" stroke="#49594a" stroke-width="1.4">
+ <path d="M-42 0q8 21 42 22t42-22" fill="#9eac93"/><ellipse rx="42" ry="10" fill="#d3c3a0"/>
+ <g fill="#ad8c58" stroke="none"><circle cx="-24" cy="-2" r="2"/><circle cx="-15" cy="2" r="2.5"/><circle cx="-7" cy="-4" r="2"/><circle cx="3" cy="1" r="2.4"/><circle cx="11" cy="-5" r="2"/><circle cx="20" cy="1" r="2.6"/><circle cx="28" cy="-2" r="1.8"/></g>
+</g>
+<path d="m305 108 43-71" stroke="#566b58" stroke-width="5" stroke-linecap="round"/><path d="m305 108 43-71" stroke="#edf2e5" stroke-width="2" stroke-linecap="round"/>
+</svg>

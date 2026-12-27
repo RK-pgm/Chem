@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f2e9" />
+  <title>ห้องทดลอง — ตรวจสอบกรดและเบส</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="lab-theme.css" />
+  <link rel="stylesheet" href="bench-unified.css" />
+  <link rel="stylesheet" href="equipment-menu.css" />
+  <link rel="stylesheet" href="lab-motion.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="ห้องทดลอง หน้าแรก">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M15 6h10m-8 0v11L8 31q-2 4 4 4h16q6 0 4-4l-9-14V6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 27q7-5 16 0l3 5H9z" fill="currentColor" opacity=".6"/><circle cx="19" cy="23" r="1.5" fill="currentColor"/></svg></span>
+        <span>Chemistry Lab<span class="brand-sub">ห้องทดลองเคมี</span></span>
+      </a>
+      <a class="back-home" href="index.html#experiments"><span aria-hidden="true">←</span> คลังการทดลอง</a>
+      <button class="help-button" id="helpButton" aria-label="คำแนะนำ">?</button>
+    </header>
+
+    <section class="workspace">
+      <div class="experiment-heading">
+        <div>
+          <p class="eyebrow" id="experimentEyebrow">การทดลองที่ 01 <span>·</span> กรดและเบส</p>
+          <h1 id="experimentTitle">ทดสอบสารด้วยกระดาษลิตมัส</h1>
+          <p class="intro" id="experimentIntro">หยดสารละลายลงบนกระดาษ แล้วสังเกตการเปลี่ยนสีเพื่อจำแนกสมบัติของสาร</p>
+        </div>
+        <button class="reset-button" id="resetButton"><span aria-hidden="true">↺</span> เริ่มใหม่</button>
+      </div>
+
+      <div class="main-grid">
+        <section class="lab-panel" aria-label="โต๊ะทดลองสามมิติ">
+          <div class="scene-topline"><span>โต๊ะทดลอง 3D</span><span class="scene-hint desktop-hint">ลากเพื่อหมุนมุมมอง · คลิกอุปกรณ์</span><span class="scene-hint touch-hint">แตะอุปกรณ์เพื่อเลือก</span></div>
+          <div class="lab-scene" id="labScene">
+            <canvas id="labCanvas" aria-label="ฉากสามมิติ ลากเพื่อหมุนมุมมอง"></canvas>
+            <div class="scene-labels" id="sceneLabels">
+              <button class="object scene-label" data-object="acid">สารตัวอย่าง A</button>
+              <button class="object scene-label" data-object="base">สารตัวอย่าง B</button>
+              <button class="object scene-label" data-object="rack">แท่นวาง</button>
+              <button class="object scene-label" data-object="paper">กระดาษลิตมัส</button>
+              <button class="object scene-label" data-object="dropper">หลอดหยด</button>
+            </div>
+            <div id="webglNotice" hidden>เบราว์เซอร์นี้ไม่รองรับ WebGL กรุณาเปิดด้วย Chrome หรือ Edge ที่เปิดใช้งานการเร่งกราฟิก</div>
+            <div class="interaction-prompt" id="scenePrompt"><span class="prompt-dot"></span> เลือกอุปกรณ์เพื่อเริ่มทดลอง</div>
+          </div>
+          <div class="scene-tools">
+            <button class="orbit-toggle" id="orbitToggle" aria-pressed="false">หมุนฉาก 3D</button>
+            <div class="view-controls" aria-label="ควบคุมมุมมอง"><button id="zoomIn" aria-label="ซูมเข้า" title="ซูมเข้า">+</button><button id="zoomOut" aria-label="ซูมออก" title="ซูมออก">−</button><button id="viewReset" aria-label="คืนมุมมอง" title="คืนมุมมอง">↺</button></div>
+            <p class="touch-instructions" id="touchInstructions">เปิดโหมดหมุนเพื่อปรับมุมและซูมด้วยสองนิ้ว</p>
+          </div>
+          <div class="mobile-picker" aria-label="เลือกอุปกรณ์">
+            <span>เลือกอุปกรณ์</span>
+            <div class="mobile-picker-list">
+              <button class="object mobile-object" data-object="acid">สารตัวอย่าง A</button>
+              <button class="object mobile-object" data-object="base">สารตัวอย่าง B</button>
+              <button class="object mobile-object" data-object="rack">แท่นวาง</button>
+              <button class="object mobile-object" data-object="paper">กระดาษลิตมัส</button>
+              <button class="object mobile-object" data-object="dropper">หลอดหยด</button>
+            </div>
+          </div>
+          <div class="scene-legend"><span><i class="legend-glass"></i> อุปกรณ์แก้ว</span><span><i class="legend-paper"></i> อุปกรณ์ทดสอบ</span><span class="scene-count" id="sceneCount">0 / 2 ตัวอย่างที่ทดสอบ</span></div>
+        </section>
+
+        <aside class="side-column">
+          <section class="action-panel" aria-live="polite">
+            <div class="panel-title-row"><div><p class="eyebrow">ขั้นตอนถัดไป</p><h2 id="actionTitle">เตรียมอุปกรณ์</h2></div><span class="step-number" id="stepNumber">01</span></div>
+            <p class="action-copy" id="actionCopy">คลิกกระดาษลิตมัสหรือบีกเกอร์ เพื่อเลือกว่าจะหยิบ จุ่ม หรือหยดสาร</p>
+            <div class="action-list" id="actionList">
+              <button class="action-option" data-quick="paper"><span class="action-index">01</span><span><b>หยิบกระดาษลิตมัส</b><small>เตรียมแถบทดสอบ</small></span><span class="action-arrow">↗</span></button>
+              <button class="action-option" data-quick="acid"><span class="action-index">02</span><span><b>เลือกสารตัวอย่าง A</b><small>เริ่มตรวจสอบสาร</small></span><span class="action-arrow">↗</span></button>
+              <button class="action-option" data-quick="base"><span class="action-index">03</span><span><b>เลือกสารตัวอย่าง B</b><small>เริ่มตรวจสอบสาร</small></span><span class="action-arrow">↗</span></button>
+            </div>
+            <div class="result-box" id="resultBox"><div class="result-head"><span class="result-mark">↳</span><span id="resultLabel">ผลที่สังเกตได้</span><span class="result-state" id="resultState">รอการทดลอง</span></div><div class="result-body" id="resultBody">ผลการเปลี่ยนสีจะปรากฏตรงนี้หลังจากทดสอบสาร</div></div>
+            <div class="ph-reference" id="phReference" hidden><div class="ph-spectrum"></div><div class="ph-ticks"><span>0</span><span>3</span><span>7</span><span>10</span><span>14</span></div><p>แถบสีอ้างอิง pH โดยประมาณ</p></div>
+          </section>
+          <section class="protocol-panel">
+            <div class="protocol-heading"><h2>บันทึกการทดลอง</h2><span id="logCount">0 รายการ</span></div>
+            <ol class="experiment-log" id="experimentLog"><li class="empty-log">ยังไม่มีการบันทึก<br /><span>เริ่มจากเลือกอุปกรณ์บนโต๊ะ</span></li></ol>
+          </section>
+        </aside>
+      </div>
+
+      <footer class="bottom-note"><span class="note-symbol">i</span><span id="experimentNote"><b>ข้อควรรู้</b> การอ่านค่า pH เป็นตัวเลขต้องใช้กระดาษอินดิเคเตอร์สากลหรือเครื่องวัด pH — ลิตมัสใช้บอกได้เพียงกรดหรือเบส</span><span class="footer-id" id="footerId">CHEM / 01</span></footer>
+    </section>
+    <div class="toast" id="toast" role="status"></div>
+    <dialog id="helpDialog"><form method="dialog"><button class="dialog-close" aria-label="ปิด">×</button><p class="eyebrow">วิธีใช้งาน</p><h2>ทดลองทีละขั้น</h2><p>คลิกอุปกรณ์บนโต๊ะหรือเลือกจากรายการด้านขวา จากนั้นเลือกการกระทำที่ต้องการ ผลทดสอบและบันทึกจะอัปเดตตามสิ่งที่คุณทำ</p><p class="dialog-note">แบบจำลองนี้ใช้ผลสีมาตรฐานเพื่อการเรียนรู้ ไม่ใช่การวัดค่า pH เชิงปริมาณ</p><button class="dialog-done">เข้าใจแล้ว</button></form></dialog>
+  </main>
+  <script src="lab3d.js"></script>
+  <script src="lab-guide.js"></script>
+  <script src="equipment-menu.js"></script>
+  <script src="extra-labs.js"></script>
+  <script src="app.js"></script>
+  <script src="basic-setup.js"></script>
+  <script src="lab-motion.js"></script>
+</body>
+</html>

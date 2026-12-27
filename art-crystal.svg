@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" fill="none">
+<defs>
+ <pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0v5" stroke="#6d725c" stroke-width="1" opacity=".48"/></pattern>
+ <g id="gem" stroke="#776344" stroke-width="1.2" stroke-linejoin="round">
+  <path d="m0 0 9-13 9 10-2 23-9 6-9-8z" fill="#d4ad66"/>
+  <path d="m0 0 9 5 9-8-9-10z" fill="#ecd498"/><path d="m9 5-2 21 9-6 2-23z" fill="#b98b49"/>
+  <path d="m0 0 9 5-2 21-9-8z" fill="#dfbe7e"/>
+ </g>
+</defs>
+<path fill="#e9e4d3" d="M0 0h560v260H0z"/>
+<g stroke="#9b9a83" opacity=".65"><path d="M38 217q140-12 266-6t221-2M70 224l94-9m-62 16 115-15m-57 19 110-18m-44 20 106-19m-30 17 108-19m-20 16 95-18"/></g>
+<g fill="url(#h)"><ellipse cx="188" cy="211" rx="73" ry="9"/><ellipse cx="378" cy="216" rx="104" ry="10"/></g>
+<g transform="translate(182 183)" stroke="#47584a" stroke-width="1.5" stroke-linejoin="round">
+ <path d="m-68 0 102-14 42 11-101 16z" fill="#a7b09a"/>
+ <path d="m-68 0 43 13v9l-43-13z" fill="#829078"/><path d="m-25 13 101-16v9L-25 22z" fill="url(#h)"/>
+ <ellipse cx="45" cy="5" rx="9" ry="5" fill="#71816c"/>
+ <ellipse cx="-45" cy="5" rx="4" ry="3" fill="#d19c55"/>
+</g>
+<g transform="translate(172 60)" stroke="#47584a" stroke-linejoin="round">
+ <path d="M-37 6v104q0 14 37 16t37-16V6" fill="#f7f3e5" fill-opacity=".83" stroke-width="1.7"/>
+ <path d="M-32 69v39q0 12 32 14t32-14V69" fill="#d8b675" stroke-width="1.1"/>
+ <ellipse cy="69" rx="32" ry="8" fill="#ead09a" stroke-width="1.1"/>
+ <ellipse cy="6" rx="37" ry="9" fill="#e8e7d8" stroke-width="1.7"/>
+ <path d="M-30 20v40m3 21v24m48-75h12m-8 14h8m-12 14h12m-8 25h8m-12 14h12" stroke="#778773" stroke-width="1.1"/>
+</g>
+<g transform="translate(371 187)" stroke="#526454" stroke-width="1.5">
+ <path d="M-90 0q6 26 90 27t90-27" fill="#a5b09a"/>
+ <ellipse rx="90" ry="19" fill="#e2e6d6"/>
+ <ellipse rx="80" ry="14" fill="#d1c599"/>
+ <use href="#gem" transform="translate(-48 -7) rotate(-22) scale(.75)"/>
+ <use href="#gem" transform="translate(-28 -17) rotate(12) scale(.9)"/>
+ <use href="#gem" transform="translate(-3 -24) rotate(-13) scale(1.08)"/>
+ <use href="#gem" transform="translate(21 -15) rotate(21) scale(.9)"/>
+ <use href="#gem" transform="translate(42 -8) rotate(12) scale(.74)"/>
+ <use href="#gem" transform="translate(-18 -4) rotate(-26) scale(.65)"/>
+ <use href="#gem" transform="translate(8 -3) rotate(15) scale(.6)"/>
+</g>
+<g transform="translate(257 72)" stroke="#47584a" stroke-width="1.5">
+ <path d="M-11-24v122" stroke-width="3"/><path d="M-11 4h31" stroke-width="3"/>
+ <path d="m0 4 20 33 20-33z" fill="#e5e9dc" fill-opacity=".85"/>
+ <path d="m4 8 16 25L35 8z" fill="#d7c79f"/><path d="M18 34v25h4V34" fill="#eceddf"/>
+ <ellipse cx="20" cy="4" rx="20" ry="5" fill="#e5e9dc"/>
+ <path d="m-27 98 31-4 15 6-31 5z" fill="url(#h)"/>
+</g>
+</svg>

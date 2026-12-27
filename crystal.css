@@ -1,0 +1,93 @@
+.crystal-workspace{width:min(1320px,94vw);margin:auto;padding:25px 0 36px}
+.crystal-heading{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:19px}
+.crystal-heading .eyebrow{margin-bottom:5px}
+.crystal-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,.8fr);gap:16px;align-items:start}
+.crystal-main{min-width:0;display:grid;gap:13px}
+.crystal-stage{display:block;min-width:0}
+.crystal-stage .scene-topline{height:46px}
+.label-check,.check-field{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);font-weight:500}
+input[type=checkbox],input[type=range]{accent-color:var(--green)}
+.crystal-stage .lab-scene{height:clamp(340px,38vw,550px);min-height:0;flex:none}
+.crystal-stage .scene-label{visibility:hidden;pointer-events:none;font-size:10px}
+.crystal-stage.labels-visible .scene-label,.crystal-stage .scene-label.selected{visibility:visible;pointer-events:auto}
+.crystal-stage .scene-tools{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px;border-top:1px solid var(--rule)}
+.crystal-stage .view-controls{position:static;display:flex;flex-shrink:0}
+.desktop-instruction{font-size:12px;color:var(--muted)}
+.equipment-section,.control-panel,.chart-panel,.observation-panel{background:var(--surface);border:1px solid var(--rule)}
+.equipment-section,.control-panel,.chart-panel,.observation-panel{padding:16px}
+.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.section-heading h2{font-size:19px;line-height:1.4;margin:0;color:var(--ink);font-weight:650}
+.section-heading span{font-size:11px;color:var(--muted)}
+.equipment-list{display:flex;flex-wrap:wrap;gap:5px}
+.equipment-list button,.plain-button,.run-secondary button{border:1px solid var(--rule);background:var(--surface);color:var(--green);font:600 12px "Noto Sans Thai","Segoe UI",Tahoma,sans-serif;padding:7px 10px;cursor:pointer}
+.equipment-list button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.equipment-detail{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted);line-height:1.65}
+.equipment-detail strong{color:var(--ink)}.equipment-detail p{margin:2px 0 0}
+.control-panel{min-width:0}
+#settingsForm{display:grid;gap:12px}
+.range-field{display:block;font-size:13px;font-weight:600;color:var(--ink)}
+.range-field>span{display:flex;justify-content:space-between;gap:8px}
+.range-field output{font:600 13px "Segoe UI",sans-serif;color:var(--green);white-space:nowrap}
+.range-field input{display:block;width:100%;margin:6px 0 0;min-height:24px}
+.select-field{display:grid;grid-template-columns:1fr minmax(100px,42%);align-items:center;gap:8px;font-size:13px;font-weight:600}
+select{font:500 13px "Noto Sans Thai","Segoe UI",Tahoma,sans-serif;color:var(--ink);background:#f5f2e9;border:1px solid var(--rule);border-radius:0;min-height:34px;padding:4px 6px}
+.check-field{color:var(--ink);font-size:13px;min-height:30px}
+.check-field input,.label-check input{width:17px;height:17px}
+#settingsForm:disabled{opacity:.67}
+.field-help{border-top:1px solid var(--rule);margin-top:12px;padding-top:9px;font-size:12px;line-height:1.7;color:var(--muted)}
+.field-help summary{cursor:pointer;color:var(--green);font-weight:600}
+.field-help p{margin:6px 0 0}
+.run-controls{border-top:1px solid var(--rule);padding-top:14px;margin-top:14px}
+.phase-track{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:8px}
+.phase-track span{border-top:3px solid #d5d9ce;padding-top:4px;font-size:10px;color:var(--muted);text-align:center}
+.phase-track .current{border-color:#b38448;color:#785629;font-weight:700}
+.phase-track .done{border-color:var(--green);color:var(--green)}
+.phase-description{font-size:13px;line-height:1.65;color:var(--muted);min-height:42px;margin:5px 0 9px}
+.progress-track{height:7px;background:#dce1d5}
+.progress-track>div{height:100%;background:var(--green);width:0;transition:width .12s linear}
+.progress-caption,.run-secondary{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.progress-caption{font:11px "Segoe UI",Tahoma,sans-serif;color:var(--muted);margin:4px 0 9px}
+.run-primary{width:100%;min-height:43px;border:1px solid var(--green);background:var(--green);color:#fff;font:650 14px "Noto Sans Thai","Segoe UI",Tahoma,sans-serif;cursor:pointer}
+.run-primary:hover{background:#304d3a}
+.run-secondary{margin-top:8px;font-size:12px;color:var(--muted)}
+.run-secondary label{display:flex;align-items:center;gap:5px}
+button:disabled{opacity:.52;cursor:default}
+.analysis-section{border-top:1px solid var(--rule);margin-top:21px;padding-top:17px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule);background:var(--surface);margin-bottom:12px}
+.metrics>div{padding:12px 15px;border-right:1px solid var(--rule);min-width:0}
+.metrics>div:last-child{border:0}
+.metrics span,.metrics strong{display:block}
+.metrics span{font-size:12px;color:var(--muted)}
+.metrics strong{font:600 clamp(17px,2vw,25px)/1.5 "Segoe UI","Noto Sans Thai",Tahoma,sans-serif;color:var(--ink)}
+.analysis-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:12px}
+.chart-panel{margin:0;min-width:0}
+.chart-panel figcaption,.observation-panel h3{font-size:16px;font-weight:650;color:var(--ink);margin:0 0 6px}
+.chart-panel small{display:block;color:var(--muted);font-size:11px;font-weight:400}
+#solubilityChart{display:block;width:100%;height:auto}
+.chart-key{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);margin:2px 0 0}
+.chart-key i{width:17px;height:2px;background:var(--green)}
+.chart-key b{width:8px;height:8px;border-radius:50%;background:#b47739;margin-left:8px}
+.observation-panel p,.observation-panel li,.model-note{font-size:13px;line-height:1.7;color:var(--muted)}
+.observation-panel ol{padding-left:20px;margin:7px 0 0}
+.model-note{font-size:11px;margin:12px 0 0}.model-note a{color:var(--green);text-decoration:underline}
+@media(max-width:900px){
+  .crystal-grid{grid-template-columns:minmax(0,1.4fr) minmax(275px,.8fr)}
+  .crystal-workspace{width:96vw}
+}
+@media(max-width:760px),(pointer:coarse) and (max-height:540px){
+  .crystal-workspace{width:auto;margin:0 max(4vw,env(safe-area-inset-right)) 0 max(4vw,env(safe-area-inset-left));padding:16px 0 max(20px,env(safe-area-inset-bottom))}
+  .crystal-grid,.analysis-grid{grid-template-columns:1fr}
+  .crystal-heading{align-items:start}
+  .crystal-stage .lab-scene{height:clamp(230px,62vw,390px)}
+  .crystal-stage .scene-tools{gap:5px 8px}
+  .desktop-instruction{display:none}
+  .equipment-list button,.plain-button,.run-secondary button{min-height:44px}
+  .control-panel,.equipment-section,.chart-panel,.observation-panel{padding:13px}
+  .range-field input{min-height:32px}
+  select,.run-primary{min-height:44px}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .metrics>div{border-bottom:1px solid var(--rule)}
+  .metrics>div:nth-child(2){border-right:0}
+  .metrics>div:nth-child(n+3){border-bottom:0}
+  .section-heading h2{font-size:17px}
+}
